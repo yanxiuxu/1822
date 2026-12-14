@@ -51,16 +51,16 @@ int main() {
         for(int J = 0;J < T; J ++){
             std::cin >> c1 >>c2;
             int temp = (q - x) % q;
-            int pow = c1; 
+            int pow = c1;
             int r = 1;
             for(int i = 1;temp > 0;i ++){
                 int e = temp % 2;
-                r = 1ll * (r * (pow * e)) % q; 
-                pow =1ll * (pow * pow) % q;
+                if(e) r = 1ll * r * pow % p;
+                pow = 1ll * pow * pow % p;
                 temp = temp / 2;
             }
-            m = (int)(1ll * r * (c1 % p)) % p;
-            std::cout << m << "\n";
+            m = (int)(1ll * r * (c2 % p) % p);
+            std::cout << m << (J + 1 == T ? "\n" : " ");
         }
     }
     return 0;

@@ -59,7 +59,7 @@ int main() {
                 pow =1ll * (pow * pow) % q;
                 temp = temp / 2;
             }
-            m = (r * (c1 % p)) % p;
+            m = (int)(1ll * r * (c1 % p)) % p;
             std::cout << m << "\n";
         }
     }
